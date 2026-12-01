@@ -6,6 +6,14 @@
 
 Simple rate limiter for any resources inspired by Cloudflare's approach: [How we built rate limiting capable of scaling to millions of domains.](https://blog.cloudflare.com/counting-things-a-lot-of-different-things/)
 
+It runs in production behind the [CoinPaprika API](https://api.coinpaprika.com), where it throttles public cryptocurrency market data requests.
+
+## Installation
+
+```bash
+go get github.com/coinpaprika/ratelimiter@latest
+```
+
 ## Usage
 
 ### Getting started
