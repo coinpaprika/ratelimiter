@@ -68,8 +68,9 @@ func rateLimitMiddleware(rateLimiter *ratelimiter.RateLimiter) func(http.Handler
 
 			limitStatus, err := rateLimiter.Check(key)
 			if err != nil {
-				// if rate limit error then pass the request
+				// if the rate limit check fails then pass the request
 				next.ServeHTTP(w, r)
+				return
 			}
 			if limitStatus.IsLimited {
 				w.WriteHeader(http.StatusTooManyRequests)
