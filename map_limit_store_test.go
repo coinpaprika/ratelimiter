@@ -148,3 +148,16 @@ func TestMapLimitStore_Size(t *testing.T) {
 		assert.Equal(t, tt.size, m.Size())
 	}
 }
+
+func TestMapLimitStore_WindowsShorterThanASecond(t *testing.T) {
+	m := NewMapLimitStore(1*time.Minute, 10*time.Second)
+	defer m.Close()
+	previous := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	current := previous.Add(100 * time.Millisecond)
+
+	assert.NoError(t, m.Inc("key", previous))
+	prevVal, currVal, err := m.Get("key", previous, current)
+	assert.NoError(t, err)
+	assert.Equal(t, int64(1), prevVal)
+	assert.Equal(t, int64(0), currVal)
+}

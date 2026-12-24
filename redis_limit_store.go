@@ -102,5 +102,5 @@ func counterValue(cmd *redis.StringCmd) (int64, error) {
 }
 
 func (r *RedisLimitStore) redisKey(key string, window time.Time) string {
-	return r.keyPrefix + key + "_" + window.Format(time.RFC3339)
+	return r.keyPrefix + key + "_" + window.Format(time.RFC3339Nano)
 }
