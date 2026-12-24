@@ -90,5 +90,5 @@ func (m *MapLimitStore) Size() int {
 }
 
 func mapKey(key string, window time.Time) string {
-	return fmt.Sprintf("%s_%s", key, window.Format(time.RFC3339))
+	return fmt.Sprintf("%s_%s", key, window.Format(time.RFC3339Nano))
 }
